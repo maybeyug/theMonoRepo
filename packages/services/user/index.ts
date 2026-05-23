@@ -5,7 +5,7 @@ import {usersTable} from '@repo/database/models/user'
 
 import {
     type CreateUserWithEmailAndPasswordInputType,
-    GenerateUserTokenPayloadType,
+    type GenerateUserTokenPayloadType,
     type SignInUserWithEmailAndPasswordInputType,
     createUserWithEmailAndPasswordInput,
     generateUserTokenPayload,

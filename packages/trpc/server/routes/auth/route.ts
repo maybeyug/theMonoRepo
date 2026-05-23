@@ -24,14 +24,12 @@ export const authRouter = router({
   // mutation() -> To send the data
   // query() -> To get the data on link or url
 
+  // getPath will add /authentication in front of it.
   createUserWithEmailAndPassword: publicProcedure.meta({openapi: {
     method: 'POST',
-    // getPath will add /authentication in front of it.
     path: getPath('/createUserWithEmailAndPassword'), 
     tags: TAGS
-
-  }
-  })
+  }})
   .input(createUserWithEmailAndPasswordInputModel)
   .output(createUserWithEmailAndPasswordOutputModel)
   .mutation(async ({input,ctx})=> {
@@ -67,8 +65,8 @@ export const authRouter = router({
   
 
   getLoggedInUserInfo: publicProcedure.meta({openapi:{
-    method: 'POST',
-    path: getPath('/signInUserWithEmailAndPassword'), 
+    method: 'GET',
+    path: getPath('/getLoggedInUserInfo'), 
     tags: TAGS
   }}).input(getLoggedInUserInfoInputModel).output(getLoggedInUserInfoOutputModel).query(async({ctx})=>{{
     const userToken = getAuthenticationCookie(ctx)
