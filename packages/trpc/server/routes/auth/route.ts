@@ -2,7 +2,8 @@ import { userService } from "../../services";
 import { publicProcedure, router } from "../../trpc";
 import { getAuthenticationCookie, setAuthenticationCookie } from "../../utils/cookie";
 import { generatePath } from "../../utils/path-generator";
-import { createUserWithEmailAndPasswordInputModel,
+import { 
+   createUserWithEmailAndPasswordInputModel,
    createUserWithEmailAndPasswordOutputModel,
    signInUserWithEmailAndPasswordOutputModel,
    signInUserWithEmailAndPasswordInputModel, 
@@ -21,7 +22,7 @@ export const authRouter = router({
   // input() -> validation of input
   // output() -> validation of output
   // mutation() -> To send the data
-  // query() -> To get the data
+  // query() -> To get the data on link or url
 
   createUserWithEmailAndPassword: publicProcedure.meta({openapi: {
     method: 'POST',
@@ -45,6 +46,7 @@ export const authRouter = router({
 
   }),
 
+
   signInUserWithEmailAndPasswordInput: publicProcedure.meta({openapi:{
     method: 'POST',
     path: getPath('/signInUserWithEmailAndPassword'), 
@@ -62,6 +64,7 @@ export const authRouter = router({
     return {id}
 
   }),
+  
 
   getLoggedInUserInfo: publicProcedure.meta({openapi:{
     method: 'POST',
@@ -71,6 +74,7 @@ export const authRouter = router({
     const userToken = getAuthenticationCookie(ctx)
     if(userToken) throw new Error(`User is not logged in`)
     
+    //Destructuring the user info from the token and returning it.
     const {id,email,fullName,profileImageUrl} = await userService.verifyAndDecodeUserToken(userToken)
     return{
       id,

@@ -67,7 +67,7 @@ class userService {
         //insert user into the db
         const userInsertResult = await db.insert(usersTable).values({email,fullName,password:hash, salt}).returning({id:usersTable.id})
 
-        if(!userInsertResult || userInsertResult.length === 0 || !userInsertResult[0]?.id) throw new Error(`somthing went wrong while creating a user`)
+        if(!userInsertResult || userInsertResult.length === 0 || !userInsertResult[0]?.id) throw new Error(`something went wrong while creating a user`)
 
         const userId = userInsertResult[0]?.id   
 
