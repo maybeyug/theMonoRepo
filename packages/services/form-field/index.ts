@@ -84,7 +84,7 @@ class FormFieldService {
         return {id:result[0]?.id}
     }
 
-    public async deleteFieldInput(payload:DeleteFieldInputType){
+    public async deleteField(payload:DeleteFieldInputType){
         const {fieldId} = await deleteFieldInput.parseAsync(payload)
 
         const result = await db.delete(formFieldsTable).where(eq(formFieldsTable.id,fieldId)).returning({id: formFieldsTable.id})
@@ -93,7 +93,7 @@ class FormFieldService {
             throw new Error(`Field with id ${fieldId} deos not exist`)
         }
 
-        return { id: result[0]?.id}
+        return { id: result[0]?.id!}
     }
 
     public async getFields(payload:GetFieldInputType){
@@ -109,9 +109,15 @@ class FormFieldService {
             formId: formFieldsTable.formId,
             index:formFieldsTable.index,
             createdAt:formFieldsTable.createdAt,
-            updateAt:formFieldsTable.updatedAt
+            updatedAt:formFieldsTable.updatedAt
 
         }).from(formFieldsTable).where(eq(formFieldsTable.formId,formId))
+
+        if(result.length === 0 ){
+            throw new Error(`Something went wrong while fetching the form-fields`)
+        }
+
+        return result
     }
 }
 

@@ -2,7 +2,6 @@ import {z} from 'zod'
 
 const fieldTypeEnum = z.enum(['TEXT','NUMBER','EMAIL','YES_NO','PASSWORD'])
 
-
 export const createFieldInput = z.object({
     label:z.string().max(100).describe("Label of the field"),
     description: z.string().optional().nullable().describe("Description of the field"),
