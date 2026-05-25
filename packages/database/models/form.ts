@@ -10,7 +10,7 @@ import {usersTable} from './user'
 
 
 export const formTable = pgTable("forms",{
-    id: uuid().primaryKey().defaultRandom(),
+    id: uuid("id").primaryKey().defaultRandom(),
 
     title: varchar('title',{length:50}).notNull(),
     description: varchar('description',{length:300}),
