@@ -1,3 +1,4 @@
+import { tr } from 'zod/v4/locales'
 import {trpc} from '~/trpc/client'
 
 export const useCreateForm = ()=>{
@@ -22,5 +23,26 @@ export const useCreateForm = ()=>{
     return {
         createFormAsync,
         createForm
+    }
+}
+
+export const useListForms = ()=>{
+
+    const {
+        data:forms,
+        error,
+        isFetched,
+        isFetching,
+        isLoading,
+        status
+    } = trpc.form.listForms.useQuery()
+
+    return {
+        forms,
+        error,
+        isFetched,
+        isFetching,
+        isLoading,
+        status
     }
 }

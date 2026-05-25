@@ -1,5 +1,10 @@
-import {db} from '@repo/database'
-import { createFormInput, CreateFormInputType } from './model';
+import {db,eq} from '@repo/database'
+import { 
+    createFormInput, 
+    CreateFormInputType, 
+    listFormsByUserIdInput, 
+    ListFormsByUserIdInputType 
+} from './model';
 import {formTable} from '@repo/database/models/form'
 
 
@@ -18,6 +23,21 @@ class FormService {
 
         return {id: result[0]?.id}
 
+    }
+
+    public async listFormsByUserId(payload:ListFormsByUserIdInputType){
+        const {userID} = await listFormsByUserIdInput.parseAsync(payload)
+
+        const forms = await db.select({
+            id:formTable.id,
+            title:formTable.title,
+            description:formTable.description,
+            createdAt:formTable.createdAt,
+            updatedAt:formTable.updatedAt,
+
+        }).from(formTable).where(eq(formTable.createdBy,userID))
+
+        return forms
     }
 
 }
