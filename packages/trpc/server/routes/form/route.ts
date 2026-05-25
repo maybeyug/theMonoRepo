@@ -1,9 +1,9 @@
 import {router,authenticatedProcedure} from "../../trpc";
 import { generatePath } from "../../utils/path-generator";
-import { createFormInputModel, createFormOutputModel,listFormsOutputModel, createFieldInputModel, createFieldOutputModel, updateFieldInputModel, updateFieldOutputModel, deleteFieldOutputModel, getFieldInputModel, getFieldOutputModel } from "./model";
+import { createFormInputModel, createFormOutputModel,listFormsOutputModel, createFieldInputModel, createFieldOutputModel, updateFieldInputModel, updateFieldOutputModel, deleteFieldOutputModel, getFieldInputModel, getFieldOutputModel, deleteFieldInputModel } from "./model";
 import {fieldService, formService} from '../../services'
 import {z} from 'zod'
-import { deleteFieldInput } from "@repo/services/form-field/model";
+
 
 
 const TAGS = ["Form"]
@@ -98,7 +98,7 @@ export const formRouter = router({
             protect:true
         }
     })
-    .input(deleteFieldInput)
+    .input(deleteFieldInputModel)
     .output(deleteFieldOutputModel)
     .mutation(async ({input})=>{
         const {fieldId} = input
