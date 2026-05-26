@@ -4,8 +4,6 @@ import { createFormInputModel, createFormOutputModel,listFormsOutputModel, creat
 import {fieldService, formService} from '../../services'
 import {z} from 'zod'
 
-
-
 const TAGS = ["Form"]
 const getPath = generatePath("/form")
 
@@ -122,6 +120,5 @@ export const formRouter = router({
         const fields = await fieldService.getFields({formId})
         return fields
     })
-
 
 })

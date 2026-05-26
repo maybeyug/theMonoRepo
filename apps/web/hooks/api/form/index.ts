@@ -1,4 +1,3 @@
-import { tr } from 'zod/v4/locales'
 import {trpc} from '~/trpc/client'
 
 export const useCreateForm = ()=>{
@@ -22,7 +21,13 @@ export const useCreateForm = ()=>{
 
     return {
         createFormAsync,
-        createForm
+        createForm,
+        error,
+        failureCount,
+        isError,
+        isIdle,
+        isSuccess,
+        status
     }
 }
 
@@ -39,6 +44,94 @@ export const useListForms = ()=>{
 
     return {
         forms,
+        error,
+        isFetched,
+        isFetching,
+        isLoading,
+        status
+    }
+}
+
+export const useCreateField = () => {
+    const {
+        mutateAsync: createFieldAsync,
+        mutate: createField,
+        error,
+        isError,
+        failureCount,
+        isIdle,
+        isSuccess,
+        status
+    } = trpc.form.createField.useMutation()
+    return {
+        createFieldAsync,
+        createField,
+        error,
+        isError,
+        failureCount,
+        isIdle,
+        isSuccess,
+        status
+    }
+}
+
+export const useUpdateField = () => {
+       const {
+        mutateAsync: updateFieldAsync,
+        mutate: updateField,
+        error,
+        isError,
+        failureCount,
+        isIdle,
+        isSuccess,
+        status
+    } = trpc.form.updateField.useMutation()
+    return {
+        updateFieldAsync,
+        updateField,
+        error,
+        isError,
+        failureCount,
+        isIdle,
+        isSuccess,
+        status
+    }
+}
+
+export const useDeleteField = () => {
+       const {
+        mutateAsync: deleteFieldAsync,
+        mutate: deleteField,
+        error,
+        isError,
+        failureCount,
+        isIdle,
+        isSuccess,
+        status
+    } = trpc.form.deleteField.useMutation()
+    return {
+        deleteFieldAsync,
+        deleteField,
+        error,
+        isError,
+        failureCount,
+        isIdle,
+        isSuccess,
+        status
+    }
+}
+
+export const useListField = (formId:string) => {
+       const {
+        data: fields,
+        error,
+        isFetched,
+        isFetching,
+        isLoading,
+        status
+    } = trpc.form.getFields.useQuery({formId})
+    return {
+        fields,
         error,
         isFetched,
         isFetching,
